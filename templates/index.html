@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block title %}Inicio{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+    <h1>Bienvenido a tu plataforma de videos</h1>
+
+    <p>Desde aquí puedes subir, listar y gestionar todos tus videos.</p>
+
+    <div class="dashboard-actions">
+        <a href="{{ url_for('video.listar_videos') }}" class="btn">Ver Videos</a>
+        <a href="{{ url_for('video.subir_video') }}" class="btn">Subir Video</a>
+    </div>
+</div>
+{% endblock %}

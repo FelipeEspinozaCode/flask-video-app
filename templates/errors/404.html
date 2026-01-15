@@ -1,0 +1,17 @@
+@"
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>404 - Página no encontrada</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+</head>
+<body>
+    <div class="error-page">
+        <h1>404</h1>
+        <p>Página no encontrada</p>
+        <a href="{{ url_for('main.dashboard') }}">Volver al dashboard</a>
+    </div>
+</body>
+</html>
+"@ | Out-File templates\errors\404.html -Encoding UTF8

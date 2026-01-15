@@ -1,0 +1,367 @@
+/* ===============================
+   RESET BÁSICO
+================================ */
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    font-family: Arial, sans-serif;
+}
+
+/* ===============================
+   BASE GLOBAL
+================================ */
+body.dark-bg,
+body.dark {
+    background-color: #0f1115;
+    color: #e6e6e6;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* ===============================
+   NAVBAR
+================================ */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    padding: 1rem 2rem;
+    background: #161a22;
+}
+
+.logout {
+    color: #ff6b6b;
+}
+
+/* ===============================
+   COVER / PORTADA
+================================ */
+.cover-container {
+    position: relative;
+    max-width: 1100px;
+    margin: 20px auto;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 2px solid rgba(255,255,255,.25);
+}
+
+.cover-img {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+}
+
+.btn-overlay {
+    position: absolute;
+    bottom: 15px;
+    right: 20px;
+    background: rgba(0,0,0,.6);
+    padding: 10px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: transform .2s, box-shadow .2s;
+}
+
+.btn-overlay i {
+    color: #fff;
+    font-size: 1.2rem;
+}
+
+.btn-overlay:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 8px #00e0ff;
+}
+
+/* ===============================
+   PERFIL
+================================ */
+.profile-box {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-top: -50px;
+    padding-left: 20px;
+}
+
+.profile-img-wrapper {
+    position: relative;
+}
+
+.profile-img {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    border: 3px solid #0f1115;
+    object-fit: cover;
+}
+
+.btn-profile {
+    position: absolute;
+    bottom: 2px;
+    right: 2px;
+    width: 36px;
+    height: 36px;
+    background: transparent;
+    border: 2px solid #ffffff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform .2s, box-shadow .2s;
+}
+
+.btn-profile i {
+    color: #ffffff;
+    font-size: 1.1rem;
+}
+
+.btn-profile:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 6px #00e0ff;
+}
+
+/* ===============================
+   USERNAME
+================================ */
+.username-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.edit-icon {
+    cursor: pointer;
+    opacity: .7;
+}
+
+.edit-icon:hover {
+    opacity: 1;
+}
+
+/* ===============================
+   VIDEOS SECTION
+================================ */
+.videos-section {
+    padding: 2rem;
+}
+
+.videos-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.btn-video {
+    width: 36px;
+    height: 36px;
+    background: transparent;
+    border: 2px solid #ffffff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform .2s, box-shadow .2s;
+}
+
+.btn-video i {
+    color: #ffffff;
+    font-size: 1.1rem;
+}
+
+.btn-video:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 6px #00e0ff;
+}
+
+/* ===============================
+   VIDEO GRID
+================================ */
+.video-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 220px));
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.video-card {
+    width: 220px;
+}
+
+.video-card video {
+    width: 100%;
+    height: 140px;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+.video-card p {
+    margin-top: 6px;
+    font-size: 14px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* ===============================
+   LOGIN
+================================ */
+.login-page {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #0f1115;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 380px;
+    padding: 32px;
+    background-color: #181a20;
+    border-radius: 8px;
+    box-shadow: 0 8px 24px rgba(0,0,0,.6);
+    color: #e4e6eb;
+}
+
+.login-title {
+    text-align: center;
+    margin-bottom: 6px;
+    font-size: 26px;
+}
+
+.login-page p {
+    text-align: center;
+    margin-bottom: 22px;
+    font-size: 14px;
+    color: #b0b3b8;
+}
+
+.login-page .form-group {
+    margin-bottom: 16px;
+    position: relative;
+}
+
+.login-page input {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 6px;
+    background: #0f1115;
+    border: 1px solid #2f3136;
+    color: #e4e6eb;
+    font-size: 15px;
+}
+
+.login-page input::placeholder {
+    color: #8a8d91;
+}
+
+.login-page input:focus {
+    outline: none;
+    border-color: #1877f2;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    opacity: .6;
+    color: #e4e6eb;
+}
+
+.toggle-password:hover {
+    opacity: 1;
+}
+
+/* ===============================
+   ERROR PAGES
+================================ */
+.error-page {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background-color: #0f1115;
+    color: #e6e6e6;
+    text-align: center;
+}
+
+.error-page h1 {
+    font-size: 96px;
+    margin: 0;
+    color: #1877f2;
+}
+
+.error-page p {
+    font-size: 18px;
+    margin: 10px 0 20px;
+    color: #b0b3b8;
+}
+
+.error-page a {
+    padding: 10px 18px;
+    border-radius: 6px;
+    background-color: #1877f2;
+    color: #ffffff;
+    font-weight: bold;
+    transition: background-color .2s;
+}
+
+.error-page a:hover {
+    background-color: #166fe5;
+}
+
+/* ===============================
+   REGISTRO (AGREGADO)
+================================ */
+.login-footer {
+    margin-top: 20px;
+    text-align: center;
+}
+
+.login-footer p {
+    margin-bottom: 6px;
+    font-size: 14px;
+    color: #b0b3b8;
+}
+
+.register-link {
+    color: #1877f2;
+    font-weight: bold;
+}
+
+.register-link:hover {
+    text-decoration: underline;
+}
+
+/* ===============================
+   BOTÓN PRINCIPAL
+================================ */
+.btn-primary {
+    width: 100%;
+    padding: 12px;
+    margin-top: 10px;
+    border: none;
+    border-radius: 6px;
+    background-color: #1877f2;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color .2s;
+}
+
+.btn-primary:hover {
+    background-color: #166fe5;
+}

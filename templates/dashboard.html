@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="cover-wrapper">
+
+    <!-- PORTADA -->
+    <div class="cover-container">
+        <img src="{{ cover_img }}" class="cover-img" alt="Foto de portada">
+
+        <form action="{{ url_for('profile.subir_portada') }}"
+              method="POST"
+              enctype="multipart/form-data">
+            <label class="btn-overlay" title="Cambiar portada">
+                <i class="bi bi-camera-fill"></i>
+                <input type="file" name="portada" hidden onchange="this.form.submit()">
+            </label>
+        </form>
+    </div>
+
+    <!-- PERFIL -->
+    <div class="profile-box">
+        <div class="profile-img-wrapper">
+            <img src="{{ profile_img }}" class="profile-img" alt="Foto de perfil">
+
+            <form action="{{ url_for('profile.subir_perfil') }}"
+                  method="POST"
+                  enctype="multipart/form-data">
+                <label class="btn-profile" title="Cambiar foto de perfil">
+                    <i class="bi bi-camera"></i>
+                    <input type="file" name="perfil" hidden onchange="this.form.submit()">
+                </label>
+            </form>
+        </div>
+
+        <div class="username-wrapper">
+            <span id="username-text">{{ user }}</span>
+        </div>
+    </div>
+</div>
+
+<!-- VIDEOS -->
+<div class="videos-section">
+
+    <div class="videos-header">
+        <h2>Videos</h2>
+
+        <form action="{{ url_for('video.upload') }}"
+              method="POST"
+              enctype="multipart/form-data">
+            <label class="btn-video" title="Subir video">
+                <i class="bi bi-camera-video-fill"></i>
+                <input type="file" name="archivo" accept="video/*" hidden onchange="this.form.submit()">
+            </label>
+        </form>
+    </div>
+
+    <div class="video-grid">
+        {% for video in videos %}
+        <div class="video-card">
+            <video muted preload="metadata" controls>
+                <source src="{{ url_for('static', filename='uploads/videos/' ~ video) }}">
+            </video>
+            <p title="{{ video }}">{{ video }}</p>
+        </div>
+        {% else %}
+        <p>No has subido videos aún.</p>
+        {% endfor %}
+    </div>
+
+</div>
+
+{% endblock %}
