@@ -44,6 +44,7 @@ Aplicación web desarrollada con **Flask** orientada a demostrar competencias de
 
 ## 🗂️ Estructura del proyecto
 
+```text
 app_video/
 │
 ├── app.py
